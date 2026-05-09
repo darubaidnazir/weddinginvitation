@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Parveen & Fuzail Ahmad – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E6C0;
+    --gold-dim: #8B6914;
+    --cream: #FDFAF3;
+    --white: #FFFFFF;
+    --dark: #1A1208;
+    --text: #2C1F05;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #0a0800;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text);
+    cursor: default;
+  }
+
+  /* ── STAGE SYSTEM ── */
+  .stage {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.9s ease;
+    z-index: 1;
+  }
+  .stage.active { opacity: 1; pointer-events: all; z-index: 10; }
+  .stage.exit { opacity: 0; pointer-events: none; z-index: 5; }
+
+  /* ────────────────────────────────────────────
+     STAGE 1 — NIGHT SKY OPENING
+  ──────────────────────────────────────────── */
+  #stage1 { background: radial-gradient(ellipse at center, #1a1005 0%, #0a0800 70%); }
+
+  #starfield { position: absolute; inset: 0; overflow: hidden; }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.1; transform: scale(0.8); } to { opacity: 1; transform: scale(1.2); } }
+
+  .crescent {
+    width: 120px; height: 120px;
+    position: relative;
+    margin-bottom: 40px;
+    animation: floatUp 3s ease-in-out infinite alternate;
+  }
+  @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+
+  .crescent svg { width: 100%; height: 100%; filter: drop-shadow(0 0 18px #C9A84C88); }
+
+  .s1-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 0 30px #C9A84C66;
+    animation: fadeInDelay 2s ease forwards;
+    opacity: 0;
+  }
+  .s1-sub {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    color: var(--gold-pale);
+    letter-spacing: 0.1em;
+    opacity: 0;
+    animation: fadeInDelay 2.8s ease forwards;
+    margin-bottom: 50px;
+  }
+  @keyframes fadeInDelay {
+    0%,40% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .tap-btn {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    padding: 14px 36px;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeInDelay 3.6s ease forwards;
+    transition: color 0.4s;
+  }
+  .tap-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  .tap-btn:hover { color: var(--dark); }
+  .tap-btn:hover::before { transform: scaleX(1); }
+
+  /* ────────────────────────────────────────────
+     STAGE 2 — BISMILLAH REVEAL
+  ──────────────────────────────────────────── */
+  #stage2 {
+    background: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 20% 20%, #f5e6c033 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, #c9a84c22 0%, transparent 60%);
+  }
+
+  .petal-container { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .petal {
+    position: absolute;
+    top: -60px;
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(110vh) rotate(360deg) translateX(60px); }
+  }
+
+  .bismillah-wrap {
+    text-align: center;
+    animation: zoomIn 1s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes zoomIn { from { opacity:0; transform: scale(0.6); } to { opacity:1; transform: scale(1); } }
+
+  .bismillah-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 8vw, 4rem);
+    color: var(--gold-dim);
+    line-height: 1.4;
+    text-shadow: 0 2px 20px #C9A84C44;
+    margin-bottom: 10px;
+  }
+  .bismillah-eng {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    color: #8B6914;
+    letter-spacing: 0.2em;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+  .divider-ornament {
+    display: flex; align-items: center; gap: 16px;
+    margin: 20px auto;
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+  .divider-ornament::before, .divider-ornament::after {
+    content: '';
+    flex: 1; max-width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .s2-reveal-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.8rem, 2.5vw, 1rem);
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeInDelay 1.5s ease forwards;
+    margin-bottom: 40px;
+  }
+
+  /* ────────────────────────────────────────────
+     STAGE 3 — BRIDE NAME REVEAL
+  ──────────────────────────────────────────── */
+  #stage3 {
+    background: linear-gradient(160deg, #0d0b06 0%, #1a1208 40%, #0a0800 100%);
+  }
+
+  .name-frame {
+    border: 1px solid var(--gold-dim);
+    padding: 50px 60px;
+    position: relative;
+    text-align: center;
+    max-width: 560px;
+    width: 90%;
+    animation: frameFadeIn 1.2s ease forwards;
+  }
+  @keyframes frameFadeIn { from { opacity:0; transform: scale(0.92); } to { opacity:1; transform:scale(1); } }
+
+  .name-frame::before, .name-frame::after,
+  .name-frame .corner-tl, .name-frame .corner-br {
+    content: '';
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .name-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .name-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .name-frame .corner-tl { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .name-frame .corner-br { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+
+  .s3-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .bride-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    text-shadow:
+      0 0 40px #C9A84C,
+      0 0 80px #C9A84C88,
+      0 0 4px #fff;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    animation: nameGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes nameGlow {
+    from { text-shadow: 0 0 20px #C9A84C, 0 0 60px #C9A84C66; }
+    to   { text-shadow: 0 0 40px #C9A84C, 0 0 100px #C9A84C99, 0 0 4px #fff; }
+  }
+  .s3-tag {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-top: 16px;
+    font-style: italic;
+  }
+  .s3-note {
+    font-size: 0.85rem;
+    color: #6b5a2c;
+    margin-top: 30px;
+    letter-spacing: 0.15em;
+    font-style: italic;
+  }
+
+  /* ────────────────────────────────────────────
+     STAGE 4 — COUNTDOWN
+  ──────────────────────────────────────────── */
+  #stage4 {
+    background: var(--cream);
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.07'%3E%3Cpath d='M30 0L37.5 15H22.5L30 0zM30 60L22.5 45H37.5L30 60zM0 30L15 22.5V37.5L0 30zM60 30L45 37.5V22.5L60 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .s4-top {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    color: var(--gold-dim);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .s4-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: #8B6914;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .countdown-grid {
+    display: flex; gap: 20px;
+    flex-wrap: wrap; justify-content: center;
+    margin-bottom: 50px;
+  }
+  .cd-box {
+    background: var(--white);
+    border: 1px solid var(--gold-pale);
+    box-shadow: 0 8px 30px #C9A84C22;
+    padding: 24px 28px;
+    text-align: center;
+    min-width: 90px;
+    position: relative;
+    animation: boxIn 0.6s cubic-bezier(0.34,1.56,0.64,1) backwards;
+  }
+  .cd-box:nth-child(1) { animation-delay: 0.1s; }
+  .cd-box:nth-child(2) { animation-delay: 0.2s; }
+  .cd-box:nth-child(3) { animation-delay: 0.3s; }
+  .cd-box:nth-child(4) { animation-delay: 0.4s; }
+  @keyframes boxIn { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+  .cd-num {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 700;
+    color: var(--gold-dim);
+    line-height: 1;
+    display: block;
+  }
+  .cd-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: #B8921A;
+    text-transform: uppercase;
+    margin-top: 6px;
+    display: block;
+    font-family: 'Cinzel', serif;
+  }
+  .cd-box::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold-pale), var(--gold), var(--gold-pale));
+  }
+
+  /* ────────────────────────────────────────────
+     STAGE 5 — FINAL INVITATION CARD
+  ──────────────────────────────────────────── */
+  #stage5 {
+    background: linear-gradient(160deg, #0d0b06 0%, #1a1208 60%, #0a0800 100%);
+    overflow-y: auto;
+    padding: 30px 20px;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+  }
+
+  .card {
+    background: var(--cream);
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    border: 1px solid var(--gold-pale);
+    box-shadow:
+      0 0 0 6px #0d0b06,
+      0 0 0 7px var(--gold-dim),
+      0 30px 80px #00000099;
+    animation: cardRise 1.2s cubic-bezier(0.34,1.2,0.64,1) forwards;
+    padding-bottom: 50px;
+  }
+  @keyframes cardRise { from { opacity:0; transform: translateY(60px); } to { opacity:1; transform:translateY(0); } }
+
+  .card-header {
+    background: linear-gradient(160deg, #1a1208, #0d0b06);
+    padding: 50px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, #C9A84C18 0%, transparent 70%);
+  }
+
+  .card-stars {
+    display: flex; justify-content: center; gap: 8px;
+    margin-bottom: 20px;
+  }
+  .card-stars span { color: var(--gold); font-size: 0.9rem; animation: twinkle 2s ease-in-out infinite alternate; }
+  .card-stars span:nth-child(2) { animation-delay: 0.4s; }
+  .card-stars span:nth-child(3) { animation-delay: 0.8s; }
+
+  .card-bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 6px;
+    text-shadow: 0 0 20px #C9A84C66;
+  }
+  .card-bismillah-en {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    font-style: italic;
+    display: block;
+    margin-bottom: 30px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .card-crescent { font-size: 3rem; color: var(--gold-light); text-shadow: 0 0 20px #C9A84C88; }
+
+  .card-body { padding: 40px 40px 10px; }
+
+  .card-announce {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.45em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .card-names {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .card-bride-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 700;
+    color: var(--gold-dim);
+    letter-spacing: 0.06em;
+    display: block;
+  }
+  .card-amp {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    margin: 4px 0;
+  }
+  .card-groom-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 700;
+    color: var(--gold-dim);
+    letter-spacing: 0.06em;
+    display: block;
+  }
+
+  .gold-divider {
+    display: flex; align-items: center; gap: 14px;
+    margin: 26px auto;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+  .gold-divider::before, .gold-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-pale), transparent);
+  }
+
+  .card-details {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .cd-event {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .cd-date {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .cd-time {
+    font-size: 1rem;
+    color: #5c4a1a;
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  .cd-place {
+    font-size: 1rem;
+    color: #5c4a1a;
+    margin-bottom: 4px;
+  }
+
+  .card-quran {
+    background: linear-gradient(135deg, #f9f2e0, #f5e6c0);
+    border-left: 3px solid var(--gold);
+    border-right: 3px solid var(--gold);
+    padding: 24px 30px;
+    margin: 30px 0;
+    text-align: center;
+    font-family: 'Amiri', serif;
+  }
+  .quran-arabic {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    color: var(--gold-dim);
+    display: block;
+    margin-bottom: 8px;
+    line-height: 1.8;
+  }
+  .quran-eng {
+    font-size: 0.82rem;
+    color: #6b5a2c;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .card-rsvp {
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: #5c4a1a;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .save-btn {
+    display: block;
+    margin: 10px auto 0;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold), var(--gold-dim));
+    color: var(--cream);
+    border: none;
+    padding: 16px 48px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px #C9A84C44;
+  }
+  .save-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px #C9A84C66; }
+  .save-btn:active { transform: translateY(0); }
+
+  .card-footer {
+    text-align: center;
+    padding: 30px 40px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: #8B6914;
+    font-style: italic;
+    border-top: 1px solid var(--gold-pale);
+    margin-top: 10px;
+  }
+
+  /* ── TRANSITION OVERLAY ── */
+  #overlay {
+    position: fixed; inset: 0;
+    background: #0a0800;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  #overlay.flash { opacity: 1; }
+
+  /* ── PROGRESS DOTS ── */
+  #progress {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 100;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold-dim);
+    transition: background 0.4s, transform 0.4s;
+  }
+  .dot.active { background: var(--gold-light); transform: scale(1.5); }
+
+  /* ── PARTICLE BURST ── */
+  .particle {
+    position: fixed;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: burst 0.9s ease-out forwards;
+  }
+  @keyframes burst {
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+  }
+
+  /* ────────────────────────────────────────────
+     STAGE 3B — GROOM NAME REVEAL
+  ──────────────────────────────────────────── */
+  #stage3b {
+    background: linear-gradient(160deg, #f9f2e0 0%, #fdfaf3 50%, #f5e6c0 100%);
+  }
+  .groom-frame {
+    border: 1px solid var(--gold);
+    padding: 50px 60px;
+    position: relative;
+    text-align: center;
+    max-width: 560px;
+    width: 90%;
+    animation: frameFadeIn 1.2s ease forwards;
+    background: var(--white);
+    box-shadow: 0 20px 60px #C9A84C22;
+  }
+  .groom-frame::before, .groom-frame::after,
+  .groom-frame .corner-tl, .groom-frame .corner-br {
+    content: '';
+    position: absolute;
+    width: 28px; height: 28px;
+    border-color: var(--gold-dim);
+    border-style: solid;
+  }
+  .groom-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .groom-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .groom-frame .corner-tl { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+  .groom-frame .corner-br { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+  .s3b-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .groom-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    font-weight: 700;
+    color: var(--gold-dim);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-shadow: 0 2px 20px #C9A84C44;
+  }
+  .union-line {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-top: 18px;
+    font-style: italic;
+  }
+
+  /* ── FAMILY SECTION on card ── */
+  .family-section {
+    margin: 10px 0 20px;
+    text-align: center;
+  }
+  .family-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .family-block {
+    margin-bottom: 18px;
+  }
+  .family-role {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .family-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.95rem, 3vw, 1.15rem);
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .family-siblings {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    color: #5c4a1a;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 480px) {
+    .groom-frame { padding: 36px 28px; }
+  }
+    .name-frame { padding: 36px 28px; }
+    .card-body { padding: 30px 24px 10px; }
+    .card-header { padding: 40px 24px 30px; }
+    .card-footer { padding: 24px 24px 0; }
+    .card-quran { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Overlay for transitions -->
+<div id="overlay"></div>
+
+<!-- Progress dots -->
+<div id="progress">
+  <div class="dot active" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+  <div class="dot" id="d3b"></div>
+  <div class="dot" id="d4"></div>
+  <div class="dot" id="d5"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STAGE 1 — NIGHT SKY
+══════════════════════════════════════ -->
+<div class="stage active" id="stage1">
+  <div id="starfield"></div>
+  <div class="crescent">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E8C97A"/>
+          <stop offset="100%" stop-color="#8B6914"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="52" fill="url(#mg)"/>
+      <circle cx="80" cy="48" r="44" fill="#0d0b06"/>
+      <!-- Stars around crescent -->
+      <circle cx="95" cy="30" r="3" fill="#E8C97A" opacity="0.9"/>
+      <circle cx="105" cy="50" r="2" fill="#E8C97A" opacity="0.7"/>
+      <circle cx="88" cy="18" r="1.5" fill="#E8C97A" opacity="0.8"/>
+    </svg>
+  </div>
+  <p class="s1-title">You Are Cordially Invited</p>
+  <p class="s1-sub">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+  <button class="tap-btn" onclick="goToStage(2)">✦ Begin the Journey ✦</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     STAGE 2 — PETALS & BISMILLAH
+══════════════════════════════════════ -->
+<div class="stage" id="stage2">
+  <div class="petal-container" id="petals"></div>
+  <div class="bismillah-wrap">
+    <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+    <div class="bismillah-eng">In the Name of Allah, the Most Gracious, the Most Merciful</div>
+    <div class="divider-ornament">✦</div>
+    <p class="s2-reveal-text">A joyous announcement awaits you...</p>
+    <button class="tap-btn" onclick="goToStage(3)" style="opacity:1;animation:none;">Reveal ✦</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STAGE 3 — BRIDE NAME GLOW
+══════════════════════════════════════ -->
+<div class="stage" id="stage3">
+  <div class="name-frame">
+    <div class="corner-tl"></div>
+    <div class="corner-br"></div>
+    <p class="s3-label">☽ The Bride ☽</p>
+    <h1 class="bride-name">Ayesha<br>Parveen</h1>
+    <p class="s3-tag">✦ is getting married ✦</p>
+    <p class="s3-note">With the blessings of Allah ﷻ &amp; the love of family</p>
+    <br><br>
+    <button class="tap-btn" onclick="goToStage('3b')" style="opacity:1;animation:none;">Meet the Groom ✦</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STAGE 3B — GROOM NAME REVEAL
+══════════════════════════════════════ -->
+<div class="stage" id="stage3b">
+  <div class="groom-frame">
+    <div class="corner-tl"></div>
+    <div class="corner-br"></div>
+    <p class="s3b-label">☽ The Groom ☾</p>
+    <h1 class="groom-name">Fuzail<br>Ahmad</h1>
+    <p class="union-line">✦ united in faith &amp; love ✦</p>
+    <br><br>
+    <button class="tap-btn" onclick="goToStage(4)" style="opacity:1;animation:none;border-color:var(--gold-dim);color:var(--gold-dim);">Continue ✦</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STAGE 4 — COUNTDOWN
+══════════════════════════════════════ -->
+<div class="stage" id="stage4">
+  <p class="s4-top">The Big Day Is Almost Here</p>
+  <p class="s4-sub">☽ 17th May 2026 ☾</p>
+  <div class="countdown-grid">
+    <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Days</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Hours</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Minutes</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">Seconds</span></div>
+  </div>
+  <button class="tap-btn" onclick="goToStage(5)">✦ See the Invitation ✦</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     STAGE 5 — FINAL INVITATION CARD
+══════════════════════════════════════ -->
+<div class="stage" id="stage5">
+  <div class="card">
+
+    <!-- CARD HEADER -->
+    <div class="card-header">
+      <div class="card-stars">
+        <span>✦</span><span>✦</span><span>✦</span>
+      </div>
+      <span class="card-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</span>
+      <span class="card-bismillah-en">In the Name of Allah, the Most Gracious, the Most Merciful</span>
+      <div class="card-crescent">☽</div>
+    </div>
+
+    <!-- CARD BODY -->
+    <div class="card-body">
+
+      <p class="card-announce">Together with their families</p>
+
+      <div class="card-names">
+        <span class="card-bride-name">Ayesha Parveen</span>
+        <span class="card-amp">&amp;</span>
+        <span class="card-groom-name">Fuzail Ahmad</span>
+      </div>
+
+      <div class="gold-divider">☽</div>
+
+      <!-- FAMILY SECTION -->
+      <div class="family-section">
+        <p class="family-heading">✦ Blessed by their Families ✦</p>
+
+        <div class="family-block">
+          <p class="family-role">Parents of the Bride</p>
+          <p class="family-names">Naseem Ahmad &amp; Shama Parveen</p>
+        </div>
+
+        <div class="family-block">
+          <p class="family-role">Siblings of the Bride</p>
+          <p class="family-siblings">Nafees Ahmad · Mehreen · Anees · Aqib</p>
+        </div>
+      </div>
+
+      <div class="gold-divider">☽</div>
+
+      <div class="card-details">
+        <p class="cd-event">☽ Nikah Ceremony ☾</p>
+        <p class="cd-date">Saturday, 17th May 2026</p>
+        <p class="cd-time">After Asr Prayer · 4:00 PM onwards</p>
+        <p class="cd-place">At their Home — with love &amp; blessings</p>
+      </div>
+
+      <!-- Quranic Verse -->
+      <div class="card-quran">
+        <span class="quran-arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</span>
+        <span class="quran-eng">"And of His signs is that He created for you from yourselves mates that you may find tranquillity in them."<br>— Surah Ar-Rum 30:21</span>
+      </div>
+
+      <div class="gold-divider">✦</div>
+
+      <p class="card-rsvp">
+        Your presence is a blessing.<br>
+        Kindly grace us with your prayers &amp; company on this auspicious day.
+      </p>
+
+      <button class="save-btn" onclick="celebrate()">✦ Save the Date ✦</button>
+    </div>
+
+    <div class="card-footer">
+      May Allah bless this union with love, mercy &amp; eternal happiness. آمين
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── STARS ──
+const sf = document.getElementById('starfield');
+for (let i = 0; i < 160; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%; top:${Math.random()*100}%;
+    --d:${(Math.random()*3+1).toFixed(1)}s;
+    animation-delay:${(Math.random()*4).toFixed(1)}s;
+  `;
+  sf.appendChild(s);
+}
+
+// ── PETALS ──
+const petalsContainer = document.getElementById('petals');
+const petalEmojis = ['🌸','🌺','✿','❀','🌼'];
+let petalInterval;
+function startPetals() {
+  petalInterval = setInterval(() => {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      animation-duration:${(Math.random()*5+5).toFixed(1)}s;
+      animation-delay:${(Math.random()*2).toFixed(1)}s;
+      font-size:${(Math.random()*1+0.8).toFixed(1)}rem;
+      opacity:0;
+    `;
+    petalsContainer.appendChild(p);
+    setTimeout(() => p.remove(), 11000);
+  }, 320);
+}
+
+// ── COUNTDOWN ──
+function updateCountdown() {
+  const target = new Date('2026-05-17T16:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '0';
+    document.getElementById('cd-hours').textContent = '0';
+    document.getElementById('cd-mins').textContent = '0';
+    document.getElementById('cd-secs').textContent = '0';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+
+// ── STAGE TRANSITIONS ──
+const stageOrder = [1, 2, 3, '3b', 4, 5];
+let currentStage = 1;
+function goToStage(n) {
+  const overlay = document.getElementById('overlay');
+  overlay.classList.add('flash');
+  setTimeout(() => {
+    const prev = document.getElementById('stage' + currentStage);
+    prev.classList.remove('active');
+    prev.classList.add('exit');
+    setTimeout(() => prev.classList.remove('exit'), 900);
+
+    currentStage = n;
+    const next = document.getElementById('stage' + n);
+    next.classList.add('active');
+
+    // Update dots
+    const idx = stageOrder.indexOf(n);
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === idx);
+    });
+
+    // Stage-specific init
+    if (n === 2) startPetals();
+    if (n === 4) { updateCountdown(); setInterval(updateCountdown, 1000); }
+
+    overlay.classList.remove('flash');
+  }, 400);
+}
+
+// ── PARTICLE BURST ──
+function celebrate() {
+  const colors = ['#C9A84C','#E8C97A','#F5E6C0','#fff','#8B6914'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const angle = Math.random() * 360;
+    const dist = 80 + Math.random() * 140;
+    const dx = Math.cos(angle * Math.PI/180) * dist + 'px';
+    const dy = Math.sin(angle * Math.PI/180) * dist + 'px';
+    p.style.cssText = `
+      left: 50%; top: 50%;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      --dx: ${dx}; --dy: ${dy};
+      animation-duration: ${(0.6 + Math.random()*0.6).toFixed(2)}s;
+      animation-delay: ${(Math.random()*0.2).toFixed(2)}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  }
+
+  // Notify
+  const btn = document.querySelector('.save-btn');
+  btn.textContent = '✦ Date Saved! May Allah Bless ✦';
+  btn.style.background = 'linear-gradient(135deg, #5c8a3c, #7ab85a, #5c8a3c)';
+  setTimeout(() => {
+    btn.textContent = '✦ Save the Date ✦';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
